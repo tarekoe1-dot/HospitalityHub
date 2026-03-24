@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>HospitalityHub — Hospitality Job Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9973A;--gold-l:#E8B95A;--gold-p:#F5E6C8;
+  --cream:#FAF7F2;--dark:#1A1410;--dark-m:#2D2420;
+  --text:#3D3028;--text-l:#7A6A5A;--bdr:#E8DDD0;
+  --white:#FFFFFF;--ok:#4A8C6F;--bad:#B85450;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+button,input,textarea,select{font-family:'DM Sans',sans-serif}
+.hidden{display:none!important}
+/* UTIL */
+.flex{display:flex}.items-c{align-items:center}.just-b{justify-content:space-between}
+.gap6{gap:6px}.gap8{gap:8px}.gap12{gap:12px}.wrap{flex-wrap:wrap}.mla{margin-left:auto}
+.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.mb20{margin-bottom:20px}
+/* TAGS */
+.tag{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:500;display:inline-block}
+.tg{background:var(--gold-p);color:#8B6020}
+.tgr{background:#F0EDE8;color:var(--text-l)}
+.tgn{background:#EBF5EF;color:#2D7A52}
+.tbl{background:#EBF0F8;color:#2D5A8A}
+/* STATUS */
+.pill{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600;white-space:nowrap;display:inline-block}
+.pa{background:#EBF0F8;color:#2D5A8A}.pr{background:#FFF5E5;color:#9B6820}
+.pi{background:#EBF5EF;color:#2D7A52}.po{background:var(--gold-p);color:var(--gold);border:1px solid var(--gold-l)}
+.pj{background:#FEF0EF;color:var(--bad)}.pac{background:#EBF5EF;color:#2D7A52}
+/* BUTTONS */
+.btn{padding:9px 18px;border-radius:8px;font-size:13px;font-weight:500;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:6px;cursor:pointer;line-height:1.2}
+.bp{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--dark);font-weight:600}
+.bp:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 4px 12px rgba(201,151,58,.35)}
+.bo{background:transparent;border:1px solid var(--bdr);color:var(--text-l)}
+.bo:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-p)}
+.bg{background:transparent;color:var(--text-l);border:none;padding:6px 10px}
+.bg:hover{background:var(--gold-p);color:var(--gold)}
+.bs{background:#EBF5EF;color:#2D7A52;border:1px solid #b2d9c4}
+.bsm{padding:5px 11px;font-size:12px}
+.bfl{width:100%;justify-content:center}
+.blg{padding:13px 20px;font-size:15px}
+/* FORMS */
+.fg{margin-bottom:16px}
+.fl{font-size:11px;font-weight:600;color:var(--text-l);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;display:block}
+.fi{width:100%;padding:10px 14px;border:1px solid var(--bdr);border-radius:8px;font-size:14px;color:var(--text);background:var(--white);outline:none;transition:border-color .15s}
+.fi:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,58,.1)}
+textarea.fi{resize:vertical}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+/* ONBOARDING */
+#ob{min-height:100vh;display:flex}
+.obl{width:44%;background:var(--dark-m);display:flex;flex-direction:column;justify-content:center;padding:60px 52px;position:relative;overflow:hidden;flex-shrink:0}
+.obl::before{content:'';position:absolute;top:-120px;right:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(201,151,58,.18) 0%,transparent 70%)}
+.obl::after{content:'';position:absolute;bottom:-80px;left:-60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(201,151,58,.1) 0%,transparent 70%)}
+.obr{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 52px;background:var(--cream);overflow-y:auto}
+.obc{width:100%;max-width:440px}
+.oblg{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:var(--gold);letter-spacing:1px;margin-bottom:6px;position:relative;z-index:1}
+.oblg span{color:var(--white);font-weight:300}
+.obtg{font-size:13px;color:rgba(255,255,255,.45);margin-bottom:44px;position:relative;z-index:1}
+.obft{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;position:relative;z-index:1}
+.obfi{width:38px;height:38px;border-radius:10px;background:rgba(201,151,58,.15);border:1px solid rgba(201,151,58,.25);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.obftt{font-size:14px;font-weight:600;color:var(--white);margin-bottom:2px}
+.obftx{font-size:13px;color:rgba(255,255,255,.6);line-height:1.5}
+.obt{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--dark);margin-bottom:4px}
+.obs{font-size:13px;color:var(--text-l);margin-bottom:24px}
+.obsl{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.sobt{display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border-radius:10px;border:1px solid var(--bdr);background:var(--white);cursor:pointer;font-size:14px;font-weight:500;color:var(--text);margin-bottom:10px;transition:all .15s}
+.sobt:hover{border-color:var(--gold);background:var(--gold-p)}
+.dvt{text-align:center;position:relative;margin:18px 0}
+.dvt::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:var(--bdr)}
+.dvt span{position:relative;background:var(--cream);padding:0 12px;font-size:12px;color:var(--text-l)}
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.rc{border:2px solid var(--bdr);border-radius:14px;padding:20px 16px;cursor:pointer;text-align:center;transition:all .2s;background:var(--white)}
+.rc:hover{border-color:var(--gold);background:var(--gold-p)}
+.rc.sel{border-color:var(--gold);background:linear-gradient(135deg,#fffdf5,#fff8e8);box-shadow:0 4px 16px rgba(201,151,58,.2)}
+.ri{font-size:32px;margin-bottom:10px}
+.rn{font-size:15px;font-weight:600;color:var(--dark);margin-bottom:3px}
+.rd{font-size:12px;color:var(--text-l)}
+.rck{color:var(--gold);font-size:12px;font-weight:600;margin-top:8px}
+/* APP */
+#app{display:flex;flex-direction:column;min-height:100vh}
+.nav{background:var(--dark-m);padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(201,151,58,.3);flex-shrink:0}
+.nl{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--gold);letter-spacing:1px}
+.nl span{color:var(--white);font-weight:300}
+.nts{display:flex;gap:4px}
+.nt{padding:8px 14px;border-radius:6px;font-size:13px;font-weight:500;color:rgba(255,255,255,.6);border:none;background:transparent;transition:all .2s}
+.nt:hover{color:var(--white);background:rgba(255,255,255,.08)}
+.nt.active{color:var(--gold);background:rgba(201,151,58,.12)}
+.nr{display:flex;align-items:center;gap:12px}
+.nb{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;position:relative;color:rgba(255,255,255,.7)}
+.nb:hover{background:rgba(255,255,255,.15)}
+.nbc{position:absolute;top:-2px;right:-2px;width:14px;height:14px;background:var(--gold);border-radius:50%;font-size:9px;color:var(--dark);display:flex;align-items:center;justify-content:center;font-weight:700}
+.nva{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--dark);border:2px solid rgba(201,151,58,.4);cursor:pointer}
+.mt{display:flex;background:rgba(255,255,255,.06);border-radius:8px;padding:3px;gap:2px;border:1px solid rgba(255,255,255,.1)}
+.mb2{padding:5px 12px;border-radius:5px;font-size:12px;font-weight:500;border:none;cursor:pointer;color:rgba(255,255,255,.5);background:transparent;transition:all .2s}
+.mb2.active{background:var(--gold);color:var(--dark)}
+.ab{flex:1;display:flex;overflow:hidden;min-height:0}
+.sb{width:240px;background:var(--white);border-right:1px solid var(--bdr);padding:24px 0;display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0}
+.sbl{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-l);padding:0 20px 8px}
+.si{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:14px;font-weight:400;color:var(--text-l);cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .15s;border-left:3px solid transparent}
+.si:hover{background:var(--gold-p);color:var(--text)}
+.si.active{background:var(--gold-p);color:var(--gold);border-left-color:var(--gold);font-weight:500}
+.si .ic{font-size:16px;width:20px;text-align:center}
+.sbg{margin-left:auto;background:var(--gold);color:var(--dark);font-size:10px;font-weight:700;padding:2px 6px;border-radius:10px}
+.sbb{margin-top:auto;padding-top:20px;border-top:1px solid var(--bdr)}
+.ct{flex:1;overflow-y:auto;padding:32px;background:var(--cream)}
+/* PAGE */
+.ph{margin-bottom:28px}
+.pt{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:var(--dark);line-height:1.1}
+.ps{font-size:14px;color:var(--text-l);margin-top:4px;font-weight:300}
+/* STATS */
+.sr{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.sc{background:var(--white);border:1px solid var(--bdr);border-radius:12px;padding:20px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.sc:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,20,16,.08)}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-l))}
+.sl{font-size:12px;color:var(--text-l);font-weight:500;margin-bottom:8px}
+.sv{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:var(--dark);line-height:1}
+.sch{font-size:12px;margin-top:6px}.sch.up{color:var(--ok)}.sch.neu{color:var(--text-l)}
+/* CARDS */
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.cd{background:var(--white);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.cd:last-child{margin-bottom:0}
+.ch{padding:18px 20px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between}
+.ct2{font-size:14px;font-weight:600;color:var(--dark)}
+.cb{padding:20px}
+.cl{font-size:12px;color:var(--gold);cursor:pointer;font-weight:500;background:none;border:none}
+.cl:hover{text-decoration:underline}
+.dv{height:1px;background:var(--bdr);margin:16px 0}
+/* JOB CARDS */
+.jl{display:flex;flex-direction:column;gap:12px}
+.jc{background:var(--white);border:2px solid var(--bdr);border-radius:12px;padding:20px;display:flex;align-items:flex-start;gap:16px;cursor:pointer;transition:all .2s}
+.jc:hover{border-color:var(--gold);box-shadow:0 4px 16px rgba(201,151,58,.12);transform:translateY(-1px)}
+.jc.ft{border-color:var(--gold);background:linear-gradient(135deg,#fffdf5,#fff);box-shadow:0 2px 10px rgba(201,151,58,.12)}
+.ha{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:1px solid var(--bdr);background:var(--gold-p)}
+.hasml{width:40px;height:40px;border-radius:8px;font-size:18px}
+.ji{flex:1;min-width:0}
+.jtr{display:flex;align-items:center;gap:8px;margin-bottom:3px;flex-wrap:wrap}
+.jtt{font-size:15px;font-weight:600;color:var(--dark)}
+.ftl{font-size:10px;background:linear-gradient(90deg,var(--gold),var(--gold-l));color:var(--dark);padding:2px 8px;border-radius:10px;font-weight:700;letter-spacing:.5px;white-space:nowrap}
+.jh{font-size:13px;color:var(--text-l);margin-bottom:8px}
+.jtg{display:flex;flex-wrap:wrap;gap:6px}
+.jr{text-align:right;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.jsl{font-size:14px;font-weight:600;color:var(--dark)}
+.jdt{font-size:11px;color:var(--text-l)}
+.jac{display:flex;gap:6px;margin-top:6px}
+/* APP ITEMS */
+.ai{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--bdr)}
+.ai:last-child{border-bottom:none}
+.ain{flex:1}
+.ar{font-size:14px;font-weight:500;color:var(--dark)}
+.aw{font-size:12px;color:var(--text-l)}
+/* TRACKER */
+.trs{display:flex;padding:0 10px;margin-bottom:8px}
+.tst{flex:1;text-align:center;position:relative}
+.tst::before{content:'';position:absolute;top:13px;left:-50%;right:50%;height:2px;background:var(--bdr)}
+.tst:first-child::before{display:none}
+.tst.done::before{background:var(--gold)}
+.td{width:26px;height:26px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;position:relative;z-index:1;background:var(--bdr);color:var(--text-l)}
+.tst.done .td{background:var(--gold);color:var(--dark)}
+.tst.active .td{background:var(--dark);color:var(--gold-l);box-shadow:0 0 0 3px rgba(201,151,58,.25)}
+.tl{font-size:10px;color:var(--text-l);font-weight:500}
+.tst.done .tl{color:var(--gold)}.tst.active .tl{color:var(--dark);font-weight:600}
+/* CALENDAR */
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cdn{text-align:center;font-size:11px;font-weight:600;color:var(--text-l);padding:4px 0}
+.cd2{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:12px;cursor:pointer;transition:all .15s;position:relative}
+.cd2:hover{background:var(--gold-p)}
+.cd2.tdy{background:var(--gold);color:var(--dark);font-weight:700}
+.cd2.hev::after{content:'';position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--gold-l)}
+.cd2.tdy.hev::after{background:var(--dark)}
+/* SEARCH */
+.sb2{display:flex;gap:10px;margin-bottom:20px;background:var(--white);border:1px solid var(--bdr);border-radius:12px;padding:12px 16px;align-items:center}
+.si2{flex:1;border:none;outline:none;font-size:14px;color:var(--text);background:transparent}
+.si2::placeholder{color:var(--text-l)}
+.sdv{width:1px;height:20px;background:var(--bdr);flex-shrink:0}
+.fb{font-size:13px;color:var(--text-l);cursor:pointer;padding:4px 8px;border-radius:6px;transition:all .15s;border:none;background:transparent;white-space:nowrap}
+.fb:hover,.fb.active{color:var(--gold);background:var(--gold-p)}
+/* SKILLS */
+.sk{display:inline-flex;align-items:center;gap:5px;background:var(--gold-p);border:1px solid rgba(201,151,58,.3);color:#8B6020;font-size:12px;padding:4px 10px;border-radius:20px;font-weight:500;margin:3px}
+.skr{cursor:pointer;color:var(--gold);font-size:14px;line-height:1;background:none;border:none;padding:0}
+/* SAVED */
+.svg2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.svcd{background:var(--white);border:1px solid var(--bdr);border-radius:12px;padding:16px;cursor:pointer;transition:all .2s}
+.svcd:hover{border-color:var(--gold);box-shadow:0 4px 16px rgba(201,151,58,.1)}
+/* AMENITY */
+.amc{display:inline-flex;align-items:center;gap:5px;background:var(--cream);border:1px solid var(--bdr);color:var(--text-l);font-size:12px;padding:4px 10px;border-radius:20px;margin:3px}
+/* HOTEL HERO */
+.hh{border-radius:16px;overflow:hidden;margin-bottom:20px;position:relative;height:200px;background:linear-gradient(135deg,var(--dark-m),#3D3028);display:flex;align-items:flex-end;padding:24px}
+.hho{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(26,20,16,.7))}
+.hhc{position:relative;z-index:1;display:flex;align-items:flex-end;gap:18px}
+.hhl{width:72px;height:72px;border-radius:14px;background:var(--gold-p);border:3px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:32px}
+/* STRENGTH */
+.strb{height:6px;background:var(--bdr);border-radius:10px;overflow:hidden}
+.strf{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));border-radius:10px}
+/* MODAL */
+.mo{position:fixed;inset:0;background:rgba(26,20,16,.55);z-index:400;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.md{background:var(--white);border-radius:16px;max-width:520px;width:100%;max-height:88vh;overflow-y:auto;padding:28px}
+.mt2{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--dark);margin-bottom:4px}
+.ms{font-size:13px;color:var(--text-l);margin-bottom:20px}
+/* NOTIF PANEL */
+.np{position:fixed;top:72px;right:20px;width:340px;background:var(--white);border:1px solid var(--bdr);border-radius:14px;box-shadow:0 20px 60px rgba(26,20,16,.15);z-index:200;overflow:hidden}
+.ni{padding:14px 18px;border-bottom:1px solid var(--bdr);display:flex;gap:12px;cursor:pointer;transition:background .15s}
+.ni:hover{background:var(--cream)}.ni.unr{background:rgba(201,151,58,.04)}
+.niw{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.nid{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:4px;flex-shrink:0}
+/* BARS */
+.bc{display:flex;align-items:flex-end;gap:8px;height:80px}
+.br{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(to top,var(--gold),var(--gold-l));opacity:.8;cursor:pointer}
+.br:hover{opacity:1}
+.bls{display:flex;gap:8px;margin-top:6px}
+.bl{flex:1;text-align:center;font-size:10px;color:var(--text-l)}
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--dark);color:var(--white);padding:12px 20px;border-radius:10px;font-size:13px;z-index:999;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.3);transform:translateY(80px);opacity:0;transition:all .3s}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.ok{background:var(--ok)}
+</style>
+</head>
+<body>
+
+<!-- ONBOARDING -->
+<div id="ob">
+  <div class="obl">
+    <div class="oblg">Hospitality<span>Hub</span></div>
+    <div class="obtg">The premier platform for hospitality careers</div>
+    <div class="obft"><div class="obfi">🏨</div><div><div class="obftt">Top Hotel Partners</div><div class="obftx">5-star properties actively hiring from our curated pool</div></div></div>
+    <div class="obft"><div class="obfi">⚡</div><div><div class="obftt">One-Click Apply</div><div class="obftx">Apply instantly with your profile — no lengthy forms</div></div></div>
+    <div class="obft"><div class="obfi">✓</div><div><div class="obftt">Verified Listings</div><div class="obftx">Every hotel is verified for legitimate employment</div></div></div>
+    <div class="obft"><div class="obfi">📅</div><div><div class="obftt">Smart Scheduling</div><div class="obftx">Interview calendar sync with Google &amp; Outlook</div></div></div>
+  </div>
+  <div class="obr">
+    <!-- LOGIN -->
+    <div class="obc" id="s-login">
+      <div class="obsl">Sign In</div>
+      <div class="obt">Welcome back</div>
+      <div class="obs">Sign in to access your account</div>
+      <button class="sobt" onclick="gotoStep('s-role')"><span style="font-size:18px">🔵</span> Continue with LinkedIn</button>
+      <button class="sobt" onclick="gotoStep('s-role')"><span style="font-size:18px">🔴</span> Continue with Google</button>
+      <div class="dvt"><span>or use email</span></div>
+      <div class="fg"><label class="fl">Email Address</label><input class="fi" type="email" placeholder="you@example.com"/></div>
+      <div class="fg"><label class="fl">Password</label><input class="fi" type="password" placeholder="••••••••"/></div>
+      <button class="btn bp bfl blg" style="margin-bottom:14px" onclick="gotoStep('s-role')">Sign In &rarr;</button>
+      <div style="text-align:center;font-size:13px;color:var(--text-l)">Don't have an account? <span style="color:var(--gold);cursor:pointer;font-weight:500" onclick="gotoStep('s-reg')">Sign up &rarr;</span></div>
+      <div style="text-align:center;margin-top:20px;font-size:12px;color:var(--text-l)">Trusted by 500+ hotels · 12,000+ professionals</div>
+    </div>
+    <!-- REGISTER -->
+    <div class="obc hidden" id="s-reg">
+      <div class="obsl">Create Account</div>
+      <div class="obt">Join HospitalityHub</div>
+      <div class="obs">Create your free account to get started</div>
+      <button class="sobt" onclick="gotoStep('s-role')"><span style="font-size:18px">🔵</span> Continue with LinkedIn</button>
+      <button class="sobt" onclick="gotoStep('s-role')"><span style="font-size:18px">🔴</span> Continue with Google</button>
+      <div class="dvt"><span>or use email</span></div>
+      <div class="fg"><label class="fl">Full Name</label><input class="fi" placeholder="e.g. Sophie Laurent"/></div>
+      <div class="fg"><label class="fl">Email Address</label><input class="fi" type="email" placeholder="you@example.com"/></div>
+      <div class="fg"><label class="fl">Password</label><input class="fi" type="password" placeholder="••••••••"/></div>
+      <button class="btn bp bfl blg" style="margin-bottom:14px" onclick="gotoStep('s-role')">Create Account &rarr;</button>
+      <div style="text-align:center;font-size:13px;color:var(--text-l)">Already have an account? <span style="color:var(--gold);cursor:pointer;font-weight:500" onclick="gotoStep('s-login')">Sign in &rarr;</span></div>
+    </div>
+    <!-- ROLE PICKER -->
+    <div class="obc hidden" id="s-role">
+      <button class="btn bg bsm" style="padding-left:0;margin-bottom:20px;color:var(--text-l)" onclick="gotoStep('s-login')">&larr; Back</button>
+      <div class="obsl">Almost there</div>
+      <div class="obt">I am a&hellip;</div>
+      <div class="obs">Choose how you'll use HospitalityHub</div>
+      <div class="rp">
+        <div class="rc" id="rc-seeker" onclick="pickRole('seeker')">
+          <div class="ri">🧳</div>
+          <div class="rn">Job Seeker</div>
+          <div class="rd">Looking for hospitality roles</div>
+          <div class="rck hidden" id="rck-seeker">✓ Selected</div>
+        </div>
+        <div class="rc" id="rc-hotel" onclick="pickRole('hotel')">
+          <div class="ri">🏨</div>
+          <div class="rn">Hotel / Employer</div>
+          <div class="rd">Hiring hospitality talent</div>
+          <div class="rck hidden" id="rck-hotel">✓ Selected</div>
+        </div>
+      </div>
+      <button class="btn bp bfl blg" id="enter-btn" style="opacity:.4;cursor:not-allowed" onclick="enterApp()">Enter HospitalityHub &rarr;</button>
+      <div id="role-hint" style="text-align:center;margin-top:12px;font-size:12px;color:var(--text-l)">Please select a role above to continue</div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <nav class="nav">
+    <div class="nl">Hospitality<span>Hub</span></div>
+    <div class="nts" id="nav-tabs"></div>
+    <div class="nr">
+      <div class="mt">
+        <button class="mb2 active" id="m-seeker" onclick="switchMode('seeker')">Seeker</button>
+        <button class="mb2" id="m-hotel" onclick="switchMode('hotel')">Hotel</button>
+      </div>
+      <div class="nb" onclick="toggleNotifs()">🔔<span class="nbc" id="nbadge">3</span></div>
+      <div class="nva" id="nav-av">S</div>
+    </div>
+  </nav>
+  <div class="np hidden" id="np"></div>
+  <div class="ab">
+    <aside class="sb" id="sidebar"></aside>
+    <main class="ct" id="content" onclick="closeNotifs()"></main>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="mo hidden" id="mo" onclick="closeMo(event)">
+  <div class="md" id="md" onclick="event.stopPropagation()"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── STATE ──
+var S = {
+  mode:'seeker', view:'dashboard', role:null,
+  saved:[1,3], cal:[], jobSearch:'', jobFilter:'All',
+  notifs:[
+    {id:1,icon:'💼',bg:'#FFF5E5',text:'The Grand Meridian invited you to interview',time:'10 min ago',unread:true},
+    {id:2,icon:'⭐',bg:'#EBF5EF',text:'Your profile was viewed by Rosewood Hotels',time:'2 hrs ago',unread:true},
+    {id:3,icon:'🔔',bg:'#EBF0F8',text:'3 new jobs match your saved search: Front Office · London',time:'Yesterday',unread:false},
+    {id:4,icon:'✅',bg:'#EBF5EF',text:'Hilton Amsterdam sent you an offer!',time:'Mar 19',unread:false},
+    {id:5,icon:'📅',bg:'#F5EBF8',text:'Reminder: Four Seasons Paris interview tomorrow 10AM',time:'Mar 20',unread:false}
+  ],
+  apps:[
+    {id:1,role:'Front Desk Manager',hotel:'The Grand Meridian',status:'interview',step:2,emoji:'🏨',date:'Mar 18'},
+    {id:2,role:'Guest Relations Officer',hotel:'Four Seasons Paris',status:'review',step:1,emoji:'🗼',date:'Mar 14'},
+    {id:3,role:'F&B Supervisor',hotel:'Nobu Hotel Barcelona',status:'applied',step:0,emoji:'🍽️',date:'Mar 10'},
+    {id:4,role:'Night Auditor',hotel:'Hilton Amsterdam',status:'offer',step:3,emoji:'🌙',date:'Mar 5'}
+  ],
+  exps:[
+    {role:'Front Desk Supervisor',hotel:'The Savoy',location:'London',from:'2022-03',to:'',current:true,desc:'Led a team of 8 front desk agents.',emoji:'🎩'},
+    {role:'Guest Relations Officer',hotel:'Four Seasons George V',location:'Paris',from:'2020-06',to:'2022-02',current:false,desc:'Managed VIP guest relations.',emoji:'🗼'}
+  ],
+  skills:['Guest Relations','Opera PMS','Yield Management','Front Office','MICROS POS']
+};
+
+var JOBS=[
+  {id:1,title:'Front Desk Manager',hotel:'The Grand Meridian',location:'London, UK',salary:'£42k–£50k',type:'Full-time',dept:'Front Office',posted:'2d ago',featured:true,emoji:'🏨',skills:['Guest Relations','Opera PMS','Leadership']},
+  {id:2,title:'Executive Sous Chef',hotel:'Rosewood Vienna',location:'Vienna, Austria',salary:'€55k–€65k',type:'Full-time',dept:'F&B',posted:'1d ago',featured:true,emoji:'🌹',skills:['Culinary Arts','Menu Design','HACCP']},
+  {id:3,title:'Spa & Wellness Director',hotel:'Amari Koh Samui',location:'Koh Samui, Thailand',salary:'$3,800/mo',type:'Full-time',dept:'Wellness',posted:'3d ago',featured:false,emoji:'🌴',skills:['Spa Management','Wellness Programs']},
+  {id:4,title:'Revenue Manager',hotel:'Marriott Berlin',location:'Berlin, Germany',salary:'€48k–€58k',type:'Full-time',dept:'Revenue',posted:'5d ago',featured:false,emoji:'🏛️',skills:['PMS','Rate Strategy','Analytics']},
+  {id:5,title:'Concierge Supervisor',hotel:'The Dorchester',location:'London, UK',salary:'£32k–£38k',type:'Full-time',dept:'Front Office',posted:'1w ago',featured:false,emoji:'🎩',skills:['Guest Services','Local Knowledge']},
+  {id:6,title:'Banquet Operations Lead',hotel:'Hyatt Regency Dubai',location:'Dubai, UAE',salary:'$4,500/mo',type:'Full-time',dept:'Events',posted:'4d ago',featured:false,emoji:'🌆',skills:['Event Setup','Team Leadership']}
+];
+var STEPS=['Applied','In Review','Interview','Offer'];
+var HOTEL_APPS=[
+  {id:1,name:'Sophie Laurent',role:'Front Desk Manager',status:'interview',emoji:'👩',score:92,date:'Mar 18'},
+  {id:2,name:'James Okonkwo',role:'Front Desk Manager',status:'review',emoji:'👨',score:88,date:'Mar 17'},
+  {id:3,name:'María García',role:'Concierge Supervisor',status:'applied',emoji:'👩',score:79,date:'Mar 15'},
+  {id:4,name:'Luca Bianchi',role:'Concierge Supervisor',status:'review',emoji:'👨',score:83,date:'Mar 14'},
+  {id:5,name:'Yuki Tanaka',role:'Night Auditor',status:'offer',emoji:'👩',score:95,date:'Mar 10'}
+];
+var SNAV=[{id:'dashboard',label:'Dashboard',icon:'📊'},{id:'jobs',label:'Browse Jobs',icon:'🔍'},{id:'tracker',label:'My Applications',icon:'📋',b:function(){return S.apps.length}},{id:'saved',label:'Saved Jobs',icon:'♥',b:function(){return S.saved.length}},{id:'profile',label:'My Profile',icon:'👤'}];
+var HNAV=[{id:'hotel-dashboard',label:'Dashboard',icon:'📊'},{id:'hotel-apps',label:'Applicants',icon:'👥',b:function(){return 23}},{id:'hotel-profile',label:'Hotel Profile',icon:'🏨'}];
+
+// ONBOARDING
+function gotoStep(id){
+  ['s-login','s-reg','s-role'].forEach(function(s){document.getElementById(s).classList.add('hidden');});
+  document.getElementById(id).classList.remove('hidden');
+}
+function pickRole(role){
+  S.role=role;
+  ['seeker','hotel'].forEach(function(r){
+    document.getElementById('rc-'+r).classList.remove('sel');
+    document.getElementById('rck-'+r).classList.add('hidden');
+  });
+  document.getElementById('rc-'+role).classList.add('sel');
+  document.getElementById('rck-'+role).classList.remove('hidden');
+  var btn=document.getElementById('enter-btn');
+  btn.style.opacity='1'; btn.style.cursor='pointer';
+  document.getElementById('role-hint').classList.add('hidden');
+}
+function enterApp(){
+  if(!S.role) return;
+  S.mode=S.role;
+  S.view=S.role==='hotel'?'hotel-dashboard':'dashboard';
+  document.getElementById('ob').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  renderApp();
+}
+function signOut(){
+  S.role=null; S.mode='seeker';
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('ob').classList.remove('hidden');
+  gotoStep('s-login');
+  ['seeker','hotel'].forEach(function(r){
+    document.getElementById('rc-'+r).classList.remove('sel');
+    document.getElementById('rck-'+r).classList.add('hidden');
+  });
+  var btn=document.getElementById('enter-btn');
+  btn.style.opacity='0.4'; btn.style.cursor='not-allowed';
+  document.getElementById('role-hint').classList.remove('hidden');
+}
+
+// APP RENDER
+function renderApp(){renderNav();renderSidebar();renderContent();updateNBadge();}
+function renderNav(){
+  var nav=S.mode==='seeker'?SNAV:HNAV;
+  document.getElementById('nav-tabs').innerHTML=nav.map(function(item){
+    return '<button class="nt'+(S.view===item.id?' active':'')+ '" onclick="nav(\''+item.id+'\')">'+item.icon+' '+item.label+'</button>';
+  }).join('');
+  document.getElementById('m-seeker').className='mb2'+(S.mode==='seeker'?' active':'');
+  document.getElementById('m-hotel').className='mb2'+(S.mode==='hotel'?' active':'');
+  document.getElementById('nav-av').textContent=S.mode==='hotel'?'H':'S';
+}
+function renderSidebar(){
+  var nav=S.mode==='seeker'?SNAV:HNAV;
+  document.getElementById('sidebar').innerHTML=
+    '<div><div class="sbl">'+(S.mode==='seeker'?'Job Seeker':'Hotel Manager')+'</div>'+
+    nav.map(function(item){
+      var badge=item.b?item.b():null;
+      return '<button class="si'+(S.view===item.id?' active':'')+'" onclick="nav(\''+item.id+'\')"><span class="ic">'+item.icon+'</span>'+item.label+(badge?'<span class="sbg">'+badge+'</span>':'')+'</button>';
+    }).join('')+'</div>'+
+    '<div class="sbb"><div class="sbl">Account</div><button class="si"><span class="ic">⚙️</span>Settings</button><button class="si" onclick="signOut()"><span class="ic">🔐</span>Sign Out</button></div>';
+}
+function nav(view){S.view=view;closeNotifs();renderNav();renderSidebar();renderContent();}
+function switchMode(m){S.mode=m;S.view=m==='hotel'?'hotel-dashboard':'dashboard';closeNotifs();renderApp();}
+function renderContent(){
+  var el=document.getElementById('content');
+  switch(S.view){
+    case 'dashboard': el.innerHTML=vDash(); break;
+    case 'jobs': el.innerHTML=vJobs(); break;
+    case 'tracker': el.innerHTML=vTracker(); break;
+    case 'profile': el.innerHTML=vProfile(); break;
+    case 'saved': el.innerHTML=vSaved(); break;
+    case 'hotel-dashboard': el.innerHTML=vHDash(); break;
+    case 'hotel-apps': el.innerHTML=vHApps(); break;
+    case 'hotel-profile': el.innerHTML=vHProf(); break;
+  }
+}
+
+// HELPERS
+function pill(status){
+  var m={applied:['Applied','pa'],review:['In Review','pr'],interview:['Interview','pi'],offer:['Offer Sent','po'],rejected:['Not Selected','pj'],accepted:['Accepted','pi']};
+  var d=m[status]||['Unknown','pa'];
+  return '<span class="pill '+d[1]+'">'+d[0]+'</span>';
+}
+function tracker(step){
+  return '<div class="trs">'+STEPS.map(function(s,i){
+    return '<div class="tst'+(i<step?' done':'')+(i===step?' active':'')+'"><div class="td">'+(i<step?'✓':i+1)+'</div><div class="tl">'+s+'</div></div>';
+  }).join('')+'</div>';
+}
+function jobCard(job, showSave){
+  var sv=S.saved.indexOf(job.id)>-1;
+  return '<div class="jc'+(job.featured?' ft':'')+'" onclick="openJobMo('+job.id+')">'+
+    '<div class="ha">'+job.emoji+'</div>'+
+    '<div class="ji"><div class="jtr"><span class="jtt">'+job.title+'</span>'+(job.featured?'<span class="ftl">⭐ Featured</span>':'')+'</div>'+
+    '<div class="jh">'+job.hotel+' · '+job.location+'</div>'+
+    '<div class="jtg"><span class="tag tg">'+job.dept+'</span><span class="tag tgr">'+job.type+'</span>'+
+    job.skills.slice(0,2).map(function(s){return '<span class="tag tbl">'+s+'</span>';}).join('')+'</div></div>'+
+    '<div class="jr"><div class="jsl">'+job.salary+'</div><div class="jdt">'+job.posted+'</div>'+
+    '<div class="jac">'+(showSave?'<button class="btn '+(sv?'bs':'bo')+' bsm" onclick="event.stopPropagation();toggleSave('+job.id+')">'+(sv?'♥':'♡')+'</button>':'')+'<button class="btn bp bsm" onclick="event.stopPropagation();openApplyMo('+job.id+')">Apply</button></div></div></div>';
+}
+function fmtM(ym){
+  if(!ym)return'';
+  var p=ym.split('-');
+  return['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][parseInt(p[1])-1]+' '+p[0];
+}
+function cal(){
+  var evDays=[5,11,18,24,28];
+  var fd=new Date(2026,2,1).getDay();
+  var cells='';
+  for(var i=0;i<fd;i++) cells+='<div class="cd2"></div>';
+  for(var d=1;d<=31;d++) cells+='<div class="cd2'+(d===23?' tdy':'')+(evDays.indexOf(d)>-1?' hev':'')+'">'+d+'</div>';
+  var upcoming=[
+    {d:'Mar 24',label:'Interview – The Grand Meridian',c:'#EBF5EF',tc:'#2D7A52',key:'interview'},
+    {d:'Mar 28',label:'Career Fair – London Hilton',c:'#EBF0F8',tc:'#2D5A8A',key:'careerfair'}
+  ];
+  return '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><span style="font-size:13px;font-weight:600;color:var(--dark)">March 2026</span><div style="display:flex;gap:4px"><button class="btn bg bsm">‹</button><button class="btn bg bsm">›</button></div></div>'+
+    '<div class="cg"><div class="cdn">Su</div><div class="cdn">Mo</div><div class="cdn">Tu</div><div class="cdn">We</div><div class="cdn">Th</div><div class="cdn">Fr</div><div class="cdn">Sa</div>'+cells+'</div>'+
+    '<div style="margin-top:14px"><div style="margin-bottom:8px;font-weight:600;color:var(--dark);font-size:13px">Upcoming</div>'+
+    upcoming.map(function(e){
+      var added=S.cal.indexOf(e.key)>-1;
+      return '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span style="background:'+e.c+';color:'+e.tc+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600;flex-shrink:0">'+e.d+'</span><span style="font-size:12px;flex:1">'+e.label+'</span>'+(added?'<span style="font-size:11px;color:#2D7A52;font-weight:600;flex-shrink:0">✓ Added</span>':'<button class="btn bsm" style="background:'+e.c+';color:'+e.tc+';border:1px solid '+e.tc+';padding:2px 8px;font-size:11px;flex-shrink:0" onclick="addCal(\''+e.key+'\')">+ Add</button>')+'</div>';
+    }).join('')+'</div>';
+}
+function bars(hs,ls){
+  return '<div class="bc">'+hs.map(function(h){return'<div class="br" style="height:'+h+'%"></div>';}).join('')+'</div>'+
+    '<div class="bls">'+ls.map(function(l){return'<div class="bl">'+l+'</div>';}).join('')+'</div>';
+}
+
+// VIEWS
+function vDash(){
+  return '<div class="ph"><div class="pt">Good morning, <em style="font-style:italic;color:var(--gold)">Sophie</em></div><div class="ps">You have 2 active applications and 1 pending interview</div></div>'+
+    '<div class="sr">'+
+    [{l:'Applications Sent',v:'12',c:'↑ 3 this week',u:true},{l:'Profile Views',v:'48',c:'↑ 12 this week',u:true},{l:'Saved Jobs',v:S.saved.length,c:'Bookmarked roles',u:false},{l:'Match Score',v:'94%',c:'Top 5% of seekers',u:true}].map(function(s){
+      return '<div class="sc"><div class="sl">'+s.l+'</div><div class="sv">'+s.v+'</div><div class="sch '+(s.u?'up':'neu')+'">'+s.c+'</div></div>';
+    }).join('')+'</div>'+
+    '<div class="tc"><div class="cd"><div class="ch"><span class="ct2">My Applications</span><button class="cl" onclick="nav(\'tracker\')">View all →</button></div><div class="cb">'+
+    S.apps.slice(0,3).map(function(a){return'<div class="ai"><div class="ha hasml">'+a.emoji+'</div><div class="ain"><div class="ar">'+a.role+'</div><div class="aw">'+a.hotel+'</div><div style="margin-top:8px">'+tracker(a.step)+'</div></div>'+pill(a.status)+'</div>';}).join('')+'</div></div>'+
+    '<div style="display:flex;flex-direction:column;gap:20px"><div class="cd" style="margin-bottom:0"><div class="ch"><span class="ct2">Calendar</span><button class="btn bo bsm">Sync Google</button></div><div class="cb">'+cal()+'</div></div>'+
+    '<div class="cd" style="margin-bottom:0"><div class="ch"><span class="ct2">Profile Views</span></div><div class="cb">'+bars([55,80,40,92,65,75,30],['M','T','W','T','F','S','S'])+'</div></div></div></div>'+
+    '<div class="cd"><div class="ch"><span class="ct2">Recommended for You</span><button class="btn bo bsm" onclick="nav(\'jobs\')">Browse all →</button></div><div class="cb"><div class="jl">'+JOBS.slice(0,3).map(function(j){return jobCard(j,false);}).join('')+'</div></div></div>';
+}
+function vJobs(){
+  var filters=['All','Full-time','Front Office','F&B','Wellness','Events','Revenue'];
+  var filtered=JOBS.filter(function(j){
+    var q=S.jobSearch.toLowerCase();
+    return(!q||j.title.toLowerCase().indexOf(q)>-1||j.hotel.toLowerCase().indexOf(q)>-1||j.location.toLowerCase().indexOf(q)>-1)&&(S.jobFilter==='All'||j.type===S.jobFilter||j.dept===S.jobFilter);
+  });
+  return '<div class="ph"><div class="pt">Job Board</div><div class="ps">'+JOBS.length+' open positions worldwide</div></div>'+
+    '<div class="sb2"><span style="font-size:16px;color:var(--text-l)">🔍</span><input class="si2" id="jsi" placeholder="Search jobs, hotels, locations…" value="'+escH(S.jobSearch)+'" oninput="jsearch(this.value)"/>'+
+    '<div class="sdv"></div>'+filters.map(function(f){return'<button class="fb'+(S.jobFilter===f?' active':'')+'" onclick="jfilter(\''+f+'\')">'+f+'</button>';}).join('')+'</div>'+
+    '<div class="jl">'+(filtered.length?filtered.map(function(j){return jobCard(j,true);}).join(''):'<div style="text-align:center;padding:40px;color:var(--text-l)">No jobs match your search.</div>')+'</div>';
+}
+function vTracker(){
+  return '<div class="ph"><div class="pt">Application Tracker</div><div class="ps">Monitor every application in one place</div></div>'+
+    S.apps.map(function(a){
+      var intBanner='',offBanner='';
+      if(a.status==='interview'){
+        var added=S.cal.indexOf('interview')>-1;
+        intBanner='<div style="margin-top:14px;padding:12px 14px;background:#EBF5EF;border-radius:8px;font-size:13px;color:#2D7A52;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span>📅</span><span><strong>Interview:</strong> Tue, Mar 24 at 10:00 AM — Google Meet</span>'+(added?'<span style="margin-left:auto;font-weight:600;font-size:12px">✓ In Calendar</span>':'<button class="btn bsm" style="margin-left:auto;background:#2D7A52;color:white;border:none" onclick="addCal(\'interview\')">Add to Calendar</button>')+'</div>';
+      }
+      if(a.status==='offer'){
+        offBanner='<div style="margin-top:14px;padding:12px 14px;background:var(--gold-p);border-radius:8px;font-size:13px;color:#8B6020;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span>🎉</span><span><strong>Offer received!</strong> Respond by Mar 30</span><div style="margin-left:auto;display:flex;gap:6px"><button class="btn bp bsm" onclick="acceptOffer('+a.id+')">Accept</button><button class="btn bo bsm" onclick="declineOffer('+a.id+')">Decline</button></div></div>';
+      }
+      if(a.status==='accepted'){
+        offBanner='<div style="margin-top:14px;padding:12px 14px;background:#EBF5EF;border-radius:8px;font-size:13px;color:#2D7A52;display:flex;align-items:center;gap:8px"><span>🏆</span><span><strong>Offer Accepted!</strong> Welcome to '+escH(a.hotel)+'.</span></div>';
+      }
+      return '<div class="cd"><div class="cb"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div style="display:flex;align-items:center;gap:12px"><div class="ha hasml">'+a.emoji+'</div><div><div style="font-weight:600;color:var(--dark)">'+a.role+'</div><div style="font-size:13px;color:var(--text-l)">'+a.hotel+' · Applied '+a.date+'</div></div></div>'+pill(a.status)+'</div>'+tracker(a.step)+intBanner+offBanner+'</div></div>';
+    }).join('');
+}
+function vProfile(){
+  return '<div class="ph"><div class="pt">My Profile</div><div class="ps">Your professional presence visible to verified hotels</div></div>'+
+    '<div style="display:grid;grid-template-columns:1fr 2fr;gap:20px">'+
+    '<div><div class="cd"><div class="cb" style="text-align:center">'+
+    '<div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-l));margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--dark);font-weight:700;font-family:\'Cormorant Garamond\',serif">S</div>'+
+    '<div style="font-family:\'Cormorant Garamond\',serif;font-size:22px;font-weight:600;color:var(--dark)">Sophie Laurent</div>'+
+    '<div style="font-size:13px;color:var(--text-l);margin-bottom:4px">Front Office Specialist</div>'+
+    '<div style="font-size:12px;color:var(--text-l);margin-bottom:14px">📍 London, UK · 5 yrs experience</div>'+
+    '<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px"><span class="tag tgn">✓ Verified</span><span class="tag tg">Open to Work</span></div>'+
+    '<button class="btn bo bfl bsm">Edit Photo</button></div></div>'+
+    '<div class="cd" style="margin-top:16px"><div class="ch"><span class="ct2">Connected Accounts</span></div><div class="cb">'+
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">🔵</span><span style="font-size:13px">LinkedIn</span></div><span class="tag tgn">Connected</span></div>'+
+    '<div style="display:flex;align-items:center;justify-content:space-between"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">🔴</span><span style="font-size:13px">Google</span></div><button class="btn bo bsm" onclick="toast2(\'Google connected!\',\'ok\')">Connect</button></div></div></div>'+
+    '<div class="cd" style="margin-top:16px"><div class="ch"><span class="ct2">Profile Strength</span></div><div class="cb">'+
+    '<div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px"><span style="color:var(--text-l)">Completeness</span><span style="font-weight:600;color:var(--gold)">78%</span></div>'+
+    '<div class="strb"><div class="strf" style="width:78%"></div></div>'+
+    '<div style="margin-top:12px;font-size:12px;color:var(--text-l)"><div style="margin-bottom:4px">💡 Add a professional summary</div><div>💡 Upload a photo for 40% more views</div></div></div></div></div>'+
+    '<div><div class="cd"><div class="ch"><span class="ct2">Personal Information</span></div><div class="cb">'+
+    '<div class="fr"><div class="fg"><label class="fl">First Name</label><input class="fi" value="Sophie"/></div><div class="fg"><label class="fl">Last Name</label><input class="fi" value="Laurent"/></div></div>'+
+    '<div class="fr"><div class="fg"><label class="fl">Location</label><input class="fi" value="London, UK"/></div><div class="fg"><label class="fl">Years of Experience</label><input class="fi" value="5"/></div></div>'+
+    '<div class="fg"><label class="fl">Professional Summary</label><textarea class="fi" rows="3">Experienced front office professional with 5 years in luxury hospitality.</textarea></div>'+
+    '<button class="btn bp" onclick="toast2(\'Changes saved ✓\',\'ok\')">Save Changes</button></div></div>'+
+    '<div class="cd"><div class="ch"><span class="ct2">Skills</span></div><div class="cb">'+
+    '<div id="skills-box" style="display:flex;flex-wrap:wrap;margin-bottom:14px">'+S.skills.map(function(s){return'<span class="sk">'+escH(s)+'<button class="skr" onclick="remSkill(\''+escH(s)+'\')">×</button></span>';}).join('')+'</div>'+
+    '<div style="display:flex;gap:8px"><input class="fi" id="nskill" placeholder="Add a skill…" style="flex:1" onkeydown="if(event.key===\'Enter\')addSkill()"/><button class="btn bp" onclick="addSkill()">Add</button></div></div></div>'+
+    '<div class="cd"><div class="ch"><span class="ct2">Work Experience</span><button class="btn bp bsm" onclick="openAddExpMo()">+ Add Experience</button></div><div class="cb" id="exp-box">'+
+    (S.exps.length===0?'<div style="text-align:center;padding:24px 0;color:var(--text-l)"><div style="font-size:28px;margin-bottom:8px">💼</div><div>No experience added yet</div></div>':'')+
+    S.exps.map(function(e,i){return'<div style="display:flex;gap:12px;margin-bottom:16px;padding-bottom:16px;border-bottom:'+(i<S.exps.length-1?'1px solid var(--bdr)':'none')+'"><div class="ha" style="width:40px;height:40px;font-size:18px">'+e.emoji+'</div><div style="flex:1"><div style="font-weight:600;font-size:14px;color:var(--dark)">'+e.role+'</div><div style="font-size:13px;color:var(--text-l)">'+e.hotel+(e.location?' · '+e.location:'')+'</div><div style="font-size:12px;color:var(--text-l);margin-top:2px">'+fmtM(e.from)+' – '+(e.current?'Present':fmtM(e.to))+'</div>'+(e.desc?'<div style="font-size:12px;color:var(--text);margin-top:6px;line-height:1.5">'+e.desc+'</div>':'')+'</div></div>';}).join('')+
+    '</div></div></div></div>';
+}
+function vSaved(){
+  var saved=JOBS.filter(function(j){return S.saved.indexOf(j.id)>-1;});
+  return '<div class="ph"><div class="pt">Saved Jobs</div><div class="ps">'+saved.length+' position'+(saved.length!==1?'s':'')+' bookmarked</div></div>'+
+    (saved.length===0?'<div style="text-align:center;padding:60px 20px;color:var(--text-l)"><div style="font-size:48px;margin-bottom:16px">♡</div><div style="font-size:18px;font-family:\'Cormorant Garamond\',serif;color:var(--dark);margin-bottom:8px">No saved jobs yet</div><div style="font-size:14px">Browse jobs and tap ♡ to bookmark them here</div></div>':
+    '<div class="svg2">'+saved.map(function(j){return'<div class="svcd" onclick="openJobMo('+j.id+')"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div class="ha" style="width:40px;height:40px;font-size:18px">'+j.emoji+'</div><button style="background:none;border:none;cursor:pointer;font-size:20px;color:var(--gold)" onclick="event.stopPropagation();toggleSave('+j.id+')">♥</button></div><div style="font-weight:600;font-size:14px;color:var(--dark);margin-bottom:2px">'+j.title+'</div><div style="font-size:12px;color:var(--text-l);margin-bottom:8px">'+j.hotel+' · '+j.location+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"><span class="tag tg">'+j.dept+'</span><span class="tag tgr">'+j.type+'</span></div><div style="display:flex;align-items:center;justify-content:space-between"><span style="font-weight:600;font-size:13px;color:var(--dark)">'+j.salary+'</span><button class="btn bp bsm" onclick="event.stopPropagation();openApplyMo('+j.id+')">Apply</button></div></div>';}).join('')+
+    '<div class="svcd" style="border:2px dashed var(--bdr);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--text-l);background:var(--cream)"><span style="font-size:28px">🔔</span><span style="font-size:13px;font-weight:500">Save a search alert</span><span style="font-size:12px;text-align:center">Get notified when new roles match</span><button class="btn bo bsm" onclick="toast2(\'Alert created! 🔔\',\'ok\')">+ New Alert</button></div></div>');
+}
+function vHDash(){
+  return '<div class="ph"><div class="pt">Hotel Dashboard</div><div class="ps">The Grand Meridian · London · ✓ Verified Property</div></div>'+
+    '<div class="sr">'+[{l:'Open Positions',v:'6',c:'2 urgent',u:false},{l:'Total Applicants',v:'87',c:'↑ 23 this week',u:true},{l:'Interviews Scheduled',v:'9',c:'3 this week',u:true},{l:'Avg. Time to Hire',v:'12d',c:'↓ 3 days faster',u:true}].map(function(s){return'<div class="sc"><div class="sl">'+s.l+'</div><div class="sv">'+s.v+'</div><div class="sch '+(s.u?'up':'neu')+'">'+s.c+'</div></div>';}).join('')+'</div>'+
+    '<div class="tc"><div class="cd" style="margin-bottom:0"><div class="ch"><span class="ct2">Recent Applications</span><button class="cl" onclick="nav(\'hotel-apps\')">View all →</button></div><div class="cb">'+
+    HOTEL_APPS.map(function(a){return'<div class="ai"><div style="width:36px;height:36px;border-radius:50%;background:var(--gold-p);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">'+a.emoji+'</div><div class="ain"><div class="ar">'+a.name+'</div><div class="aw">'+a.role+' · '+a.date+'</div></div><div style="text-align:right"><div style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:4px">★ '+a.score+'%</div>'+pill(a.status)+'</div></div>';}).join('')+'</div></div>'+
+    '<div style="display:flex;flex-direction:column;gap:20px"><div class="cd" style="margin-bottom:0"><div class="ch"><span class="ct2">Applicant Flow</span></div><div class="cb">'+bars([30,70,50,85,60,95,45],['M','T','W','T','F','S','S'])+'</div></div>'+
+    '<div class="cd" style="margin-bottom:0"><div class="ch"><span class="ct2">Calendar</span><button class="btn bo bsm">Sync Outlook</button></div><div class="cb">'+cal()+'</div></div></div></div>'+
+    '<div class="cd"><div class="ch"><span class="ct2">Open Positions</span><button class="btn bp bsm" onclick="toast2(\'Post job form coming soon!\')">+ Post New Role</button></div><div class="cb"><div class="jl">'+JOBS.slice(0,3).map(function(j){return'<div class="jc'+(j.featured?' ft':'')+'"><div class="ha">'+j.emoji+'</div><div class="ji"><div class="jtr"><span class="jtt">'+j.title+'</span>'+(j.featured?'<span class="ftl">⭐ Featured</span>':'')+'</div><div class="jh">'+j.dept+' · Posted '+j.posted+'</div><div class="jtg"><span class="tag tgr">'+j.type+'</span><span class="tag tbl">14 applicants</span><span class="tag tgn">3 shortlisted</span></div></div><div class="jr"><div class="jsl">'+j.salary+'</div><div class="jac"><button class="btn bo bsm" onclick="toast2(\'Edit mode coming soon!\')">Edit</button><button class="btn bp bsm">View</button></div></div></div>';}).join('')+'</div></div></div>';
+}
+function vHApps(){
+  return '<div class="ph"><div class="pt">Applicant Management</div><div class="ps">Review and manage candidates across all open roles</div></div>'+
+    ['Front Desk Manager','Concierge Supervisor'].map(function(role){
+      return '<div class="cd"><div class="ch"><span class="ct2">'+role+'</span><div style="display:flex;gap:8px;align-items:center"><span class="tag tbl">14 applicants</span><button class="btn bo bsm">Manage Role</button></div></div><div class="cb">'+
+      HOTEL_APPS.slice(0,3).map(function(a){return'<div class="ai"><div style="width:42px;height:42px;border-radius:50%;background:var(--gold-p);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">'+a.emoji+'</div><div class="ain"><div style="font-weight:600;font-size:14px;color:var(--dark)">'+a.name+'</div><div style="font-size:12px;color:var(--text-l)">Applied '+a.date+' · Match: <span style="color:var(--gold);font-weight:700">★ '+a.score+'%</span></div></div><div style="display:flex;gap:8px;align-items:center">'+pill(a.status)+'<button class="btn bo bsm">View</button><button class="btn bp bsm" onclick="toast2(\'Scheduling...\')">Schedule</button></div></div>';}).join('')+'</div></div>';
+    }).join('');
+}
+function vHProf(){
+  return '<div class="ph"><div class="pt">Hotel Profile</div><div class="ps">Your public listing seen by all job seekers</div></div>'+
+    '<div class="hh"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(201,151,58,.15) 0%,transparent 60%)"></div><div class="hho"></div><div class="hhc"><div class="hhl">🏨</div><div><div style="font-family:\'Cormorant Garamond\',serif;font-size:26px;font-weight:600;color:white">The Grand Meridian</div><div style="font-size:13px;opacity:.8;color:white;margin-top:2px">📍 Mayfair, London, UK · 5-star</div><div style="color:var(--gold);font-size:14px;margin-top:2px">★★★★★ <span style="color:#4CAF50">✓ Verified</span></div></div></div><button class="btn bo bsm" style="position:absolute;top:16px;right:16px;border-color:rgba(255,255,255,.3);color:white">Edit Cover</button></div>'+
+    '<div style="display:grid;grid-template-columns:2fr 1fr;gap:20px">'+
+    '<div><div class="cd"><div class="ch"><span class="ct2">Property Details</span></div><div class="cb"><div class="fr"><div class="fg"><label class="fl">Hotel Name</label><input class="fi" value="The Grand Meridian"/></div><div class="fg"><label class="fl">Star Rating</label><input class="fi" value="5-Star Luxury"/></div></div><div class="fg"><label class="fl">Address</label><input class="fi" value="45 Park Lane, Mayfair, London W1K 1PN"/></div><div class="fg"><label class="fl">About</label><textarea class="fi" rows="3">An iconic luxury hotel in the heart of Mayfair.</textarea></div><button class="btn bp" onclick="toast2(\'Profile updated ✓\',\'ok\')">Save Profile</button></div></div>'+
+    '<div class="cd"><div class="ch"><span class="ct2">Verification</span></div><div class="cb">'+[['Business Registration',true],['Address Verification',true],['Employment Authority',true],['Brand Association',false]].map(function(x){return'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><span style="font-size:13px">'+x[0]+'</span><span class="tag '+(x[1]?'tgn':'tgr')+'">'+(x[1]?'✓ Verified':'⏳ Pending')+'</span></div>';}).join('')+'</div></div></div>'+
+    '<div><div class="cd"><div class="ch"><span class="ct2">Amenities</span></div><div class="cb">'+['🏊 Pool','🍽️ Restaurant','🧖 Spa','🏋️ Gym','🎪 Events','🚗 Valet','🌐 Wi-Fi','🛎️ Concierge'].map(function(a){return'<span class="amc">'+a+'</span>';}).join('')+'<div style="margin-top:12px"><button class="btn bo bsm" onclick="toast2(\'Add amenity coming soon!\')">+ Add Amenity</button></div></div></div>'+
+    '<div class="cd"><div class="ch"><span class="ct2">Quick Stats</span></div><div class="cb">'+[['Total Staff','180+'],['Rooms','210'],['Founded','1932'],['Profile Views','1,240']].map(function(s){return'<div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--bdr)"><span style="font-size:13px;color:var(--text-l)">'+s[0]+'</span><span style="font-size:14px;font-weight:600;color:var(--dark)">'+s[1]+'</span></div>';}).join('')+'</div></div></div></div>';
+}
+
+// MODALS
+function openMo(html){document.getElementById('md').innerHTML=html;document.getElementById('mo').classList.remove('hidden');}
+function closeMo(e){if(!e||e.target===document.getElementById('mo'))document.getElementById('mo').classList.add('hidden');}
+function openJobMo(id){
+  var job=JOBS.find(function(j){return j.id===id;});if(!job)return;
+  var sv=S.saved.indexOf(job.id)>-1;
+  openMo('<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><div class="ha" style="width:56px;height:56px;font-size:26px">'+job.emoji+'</div><div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-family:\'Cormorant Garamond\',serif;font-size:22px;font-weight:600;color:var(--dark)">'+job.title+'</span>'+(job.featured?'<span class="ftl">⭐ Featured</span>':'')+'</div><div style="font-size:14px;color:var(--text-l)">'+job.hotel+' · '+job.location+'</div></div></div>'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px"><span class="tag tg">'+job.dept+'</span><span class="tag tgr">'+job.type+'</span><span class="tag tgn">✓ Verified Hotel</span><span class="tag tbl">Posted '+job.posted+'</span></div>'+
+    '<div class="dv"></div><p style="font-size:14px;color:var(--text);line-height:1.7;margin-bottom:16px">We are seeking an experienced <strong>'+job.title+'</strong> at '+job.hotel+'. You will deliver exceptional guest experiences and uphold our brand standards of excellence.</p>'+
+    '<div style="margin-bottom:16px"><div style="font-weight:600;font-size:13px;margin-bottom:8px;color:var(--dark)">Required Skills</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+job.skills.map(function(s){return'<span class="sk">'+s+'</span>';}).join('')+'</div></div>'+
+    '<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);margin-bottom:20px"><div><div style="font-size:12px;color:var(--text-l)">Salary</div><div style="font-weight:700;font-size:18px;color:var(--dark);font-family:\'Cormorant Garamond\',serif">'+job.salary+'</div></div><div><div style="font-size:12px;color:var(--text-l)">Type</div><div style="font-weight:600;font-size:14px;color:var(--dark)">'+job.type+'</div></div><div><div style="font-size:12px;color:var(--text-l)">Department</div><div style="font-weight:600;font-size:14px;color:var(--dark)">'+job.dept+'</div></div></div>'+
+    '<div style="display:flex;gap:8px"><button class="btn '+(sv?'bs':'bo')+'" style="flex:1" onclick="toggleSaveFromMo('+job.id+')">'+(sv?'♥ Saved':'♡ Save')+'</button><button class="btn bp" style="flex:2" onclick="closeMo();openApplyMo('+job.id+')">⚡ One-Click Apply</button></div>');
+}
+function openApplyMo(id){
+  var job=JOBS.find(function(j){return j.id===id;});if(!job)return;
+  openMo('<div class="mt2">Apply to '+job.title+'</div><div class="ms">'+job.hotel+' · '+job.location+'</div>'+
+    '<div style="background:var(--gold-p);border:1px solid rgba(201,151,58,.3);border-radius:10px;padding:12px 14px;margin-bottom:20px"><div style="font-size:13px;font-weight:600;color:#8B6020;margin-bottom:4px">⚡ One-Click Apply</div><div style="font-size:12px;color:#8B6020">Your saved profile will be sent automatically — no lengthy forms.</div></div>'+
+    '<div style="margin-bottom:16px"><div style="font-weight:600;font-size:13px;margin-bottom:8px;color:var(--dark)">Applying as:</div><div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--dark)">S</div><div><div style="font-weight:600;font-size:14px">Sophie Laurent</div><div style="font-size:12px;color:var(--text-l)">Front Office Specialist · London, UK</div></div><span class="tag tgn" style="margin-left:auto">✓ Verified</span></div></div>'+
+    '<div class="fg"><label class="fl">Cover Note (optional)</label><textarea class="fi" rows="3" placeholder="Add a personal note…"></textarea></div>'+
+    '<div style="display:flex;gap:8px"><button class="btn bo" style="flex:1" onclick="closeMo()">Cancel</button><button class="btn bp" style="flex:2" onclick="submitApp(\''+escH(job.title)+'\',\''+escH(job.hotel)+'\')">⚡ Submit Application</button></div>');
+}
+function openAddExpMo(){
+  openMo('<div class="mt2">Add Experience</div><div class="ms">Tell hotels about your hospitality background</div>'+
+    '<div class="fg"><label class="fl">Job Title *</label><input class="fi" id="er" placeholder="e.g. Front Desk Supervisor"/></div>'+
+    '<div class="fr"><div class="fg"><label class="fl">Hotel / Company *</label><input class="fi" id="eh" placeholder="e.g. The Savoy"/></div><div class="fg"><label class="fl">Location</label><input class="fi" id="el" placeholder="e.g. London, UK"/></div></div>'+
+    '<div class="fr"><div class="fg"><label class="fl">From *</label><input class="fi" id="ef" type="month"/></div><div class="fg"><label class="fl">To</label><input class="fi" id="et" type="month"/></div></div>'+
+    '<div class="fg" style="margin-top:-6px"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" id="ec" onchange="document.getElementById(\'et\').disabled=this.checked"/> I currently work here</label></div>'+
+    '<div class="fg"><label class="fl">Description</label><textarea class="fi" id="ed" rows="3" placeholder="Briefly describe your responsibilities…"></textarea></div>'+
+    '<div style="display:flex;gap:8px"><button class="btn bo" style="flex:1" onclick="closeMo()">Cancel</button><button class="btn bp" style="flex:2" onclick="saveExp()">Save Experience</button></div>');
+}
+
+// ACTIONS
+function submitApp(title,hotel){
+  openMo('<div style="text-align:center"><div style="font-size:64px;margin-bottom:16px">🎉</div><div class="mt2" style="text-align:center">Application Sent!</div><div class="ms" style="text-align:center">Your application for <strong>'+title+'</strong> at '+hotel+' was submitted.</div>'+
+    '<div style="background:var(--gold-p);border-radius:12px;padding:16px;margin-bottom:20px;text-align:left"><div style="font-size:13px;color:var(--text);line-height:1.8">✅ Profile sent to hotel<br/>✅ Application tracker updated<br/>✅ You will be notified on any updates</div></div>'+
+    '<button class="btn bp bfl" onclick="closeMo()">Back to Dashboard</button></div>');
+}
+function toggleSave(id){
+  var idx=S.saved.indexOf(id);
+  if(idx>-1){S.saved.splice(idx,1);toast2('Job removed from saved');}
+  else{S.saved.push(id);toast2('Job saved! ♥','ok');}
+  renderContent();renderSidebar();
+}
+function toggleSaveFromMo(id){toggleSave(id);closeMo();openJobMo(id);}
+function addCal(key){
+  if(S.cal.indexOf(key)===-1){S.cal.push(key);toast2('Added to calendar 📅','ok');}
+  renderContent();
+}
+function acceptOffer(id){
+  var a=S.apps.find(function(x){return x.id===id;});
+  if(a){a.status='accepted';a.step=4;}
+  renderContent();toast2('Offer accepted! 🏆','ok');
+}
+function declineOffer(id){
+  var a=S.apps.find(function(x){return x.id===id;});
+  if(a){a.status='rejected';}
+  renderContent();toast2('Offer declined');
+}
+function addSkill(){
+  var inp=document.getElementById('nskill');
+  var v=inp.value.trim();
+  if(v&&S.skills.indexOf(v)===-1){
+    S.skills.push(v);inp.value='';
+    var box=document.getElementById('skills-box');
+    if(box)box.innerHTML=S.skills.map(function(s){return'<span class="sk">'+escH(s)+'<button class="skr" onclick="remSkill(\''+escH(s)+'\')">×</button></span>';}).join('');
+    toast2('Skill added','ok');
+  }
+}
+function remSkill(s){
+  S.skills=S.skills.filter(function(x){return x!==s;});
+  var box=document.getElementById('skills-box');
+  if(box)box.innerHTML=S.skills.map(function(x){return'<span class="sk">'+escH(x)+'<button class="skr" onclick="remSkill(\''+escH(x)+'\')">×</button></span>';}).join('');
+}
+function saveExp(){
+  var r=document.getElementById('er').value.trim();
+  var h=document.getElementById('eh').value.trim();
+  var f=document.getElementById('ef').value;
+  if(!r||!h||!f){toast2('Please fill required fields');return;}
+  var emojis=['🏨','🌹','🎩','🗼','🌴','🌆','🍽️'];
+  S.exps.unshift({role:r,hotel:h,location:document.getElementById('el').value.trim(),from:f,to:document.getElementById('et').value,current:document.getElementById('ec').checked,desc:document.getElementById('ed').value.trim(),emoji:emojis[Math.floor(Math.random()*emojis.length)]});
+  closeMo();renderContent();toast2('Experience added ✓','ok');
+}
+function jsearch(v){S.jobSearch=v;renderContent();}
+function jfilter(f){S.jobFilter=f;renderContent();}
+
+// NOTIFS
+function toggleNotifs(){
+  var p=document.getElementById('np');
+  p.classList.toggle('hidden');
+  if(!p.classList.contains('hidden'))renderNP();
+}
+function closeNotifs(){document.getElementById('np').classList.add('hidden');}
+function renderNP(){
+  document.getElementById('np').innerHTML=
+    '<div style="padding:16px 18px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between"><span style="font-size:14px;font-weight:600;color:var(--dark)">Notifications</span><button class="cl" onclick="markAll()">Mark all read</button></div>'+
+    S.notifs.map(function(n){return'<div class="ni'+(n.unread?' unr':'')+'" onclick="markOne('+n.id+')"><div class="niw" style="background:'+n.bg+'">'+n.icon+'</div><div style="flex:1"><div style="font-size:13px;color:var(--text);line-height:1.4">'+n.text+'</div><div style="font-size:11px;color:var(--text-l);margin-top:3px">'+n.time+'</div></div>'+(n.unread?'<div class="nid"></div>':'')+'</div>';}).join('');
+}
+function updateNBadge(){
+  var c=S.notifs.filter(function(n){return n.unread;}).length;
+  var b=document.getElementById('nbadge');
+  b.textContent=c;b.style.display=c>0?'flex':'none';
+}
+function markOne(id){
+  var n=S.notifs.find(function(x){return x.id===id;});
+  if(n)n.unread=false;renderNP();updateNBadge();
+}
+function markAll(){S.notifs.forEach(function(n){n.unread=false;});closeNotifs();updateNBadge();}
+
+// TOAST
+var tTimer;
+function toast2(msg,type){
+  var t=document.getElementById('toast');
+  t.textContent=(type==='ok'?'✓ ':'')+msg;
+  t.className='toast'+(type==='ok'?' ok':'')+' show';
+  clearTimeout(tTimer);
+  tTimer=setTimeout(function(){t.classList.remove('show');},2500);
+}
+
+// UTIL
+function escH(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+</script>
+</body>
+</html>
